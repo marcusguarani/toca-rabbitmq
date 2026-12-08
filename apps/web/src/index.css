@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Identidade do Toca */
+  --color-tinta: #16202a;
+  --color-tinta-suave: #55616e;
+  --color-fundo: #f3f5f7;
+  --color-linha: #dde2e8;
+  --color-musgo: #0f4c4a; /* cor principal */
+  --color-musgo-escuro: #0a3735;
+  --color-musgo-claro: #e3efed;
+  --color-trigo: #f2c46d; /* destaque */
+
+  /* Cores de cada tipo de elemento do mapa */
+  --color-produtor: #0f766e;
+  --color-produtor-claro: #ddf3f0;
+  --color-exchange: #6d28d9;
+  --color-exchange-claro: #efe8fd;
+  --color-fila: #b45309;
+  --color-fila-claro: #fdf0e1;
+  --color-consumidor: #1d4ed8;
+  --color-consumidor-claro: #e5ecfd;
+  --color-alerta: #b42318;
+  --color-ok: #15803d;
+}
+
+@layer base {
+  html {
+    background: var(--color-fundo);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-trigo);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ajustes do React Flow para a identidade do Toca */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--color-linha);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  border-bottom-color: var(--color-linha);
+}
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  min-width: 0;
+  min-height: 0;
+  border: 2px solid white;
+  background: #9aa5b1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particula {
+    display: none;
+  }
+}

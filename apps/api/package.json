@@ -1,0 +1,26 @@
+{
+  "name": "@toca/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/servidor.ts",
+    "dev:demo": "tsx watch src/servidor.ts --demo",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/servidor.js",
+    "start:demo": "node dist/servidor.js --demo",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

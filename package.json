@@ -1,0 +1,29 @@
+{
+  "name": "toca-rabbitmq",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Toca: mapa ao vivo da topologia do RabbitMQ (produtores, exchanges, filas e consumidores).",
+  "license": "MIT",
+  "author": "Marcus Guarani",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "simulador"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:demo": "concurrently -k -n api,web -c cyan,magenta \"npm run dev:demo -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "start": "npm run start -w apps/api",
+    "start:demo": "npm run start:demo -w apps/api",
+    "simulador": "npm start -w simulador",
+    "test": "npm test -w apps/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

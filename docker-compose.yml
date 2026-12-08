@@ -1,0 +1,54 @@
+# Sobe tudo com um comando:  docker compose up -d
+#   Toca:                     http://localhost:3000
+#   Painel do RabbitMQ:       http://localhost:15672  (usuário toca, senha toca)
+
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: toca-rabbit
+    environment:
+      # O usuário "guest" só aceita conexões locais; por isso o Toca usa um usuário próprio.
+      RABBITMQ_DEFAULT_USER: toca
+      RABBITMQ_DEFAULT_PASS: toca
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-dados:/var/lib/rabbitmq
+      # Estatísticas detalhadas: necessárias para o mapa mostrar os produtores
+      - ./rabbitmq/rabbitmq.conf:/etc/rabbitmq/conf.d/20-toca.conf:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  simulador:
+    build:
+      context: .
+      target: simulador
+    environment:
+      AMQP_URL: amqp://toca:toca@rabbitmq:5672
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  toca:
+    build:
+      context: .
+      target: app
+    environment:
+      RABBITMQ_GESTAO_URL: http://rabbitmq:15672
+      RABBITMQ_USUARIO: toca
+      RABBITMQ_SENHA: toca
+    ports:
+      - "3000:3000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  rabbitmq-dados:
