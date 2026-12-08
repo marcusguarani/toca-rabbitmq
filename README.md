@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/RabbitMQ-4-FF6600?logo=rabbitmq&logoColor=white" alt="RabbitMQ 4">
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
   <a href="https://github.com/marcusguarani/toca-rabbitmq/actions/workflows/ci.yml"><img src="https://github.com/marcusguarani/toca-rabbitmq/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-0F4C4A" alt="Licença MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licença-MIT-4fc3f7?labelColor=001f5b" alt="Licença MIT"></a>
 </p>
 
 <p align="center">
